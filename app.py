@@ -23,5 +23,5 @@ def calculate_order(unit_price: int, quantity: int, discount_percent: int = 0) -
     subtotal = unit_price * quantity
     discount = subtotal * discount_percent // 100
     after_discount = subtotal - discount
-    delivery = 0 if after_discount >= FREE_DELIVERY_THRESHOLD else DELIVERY_FEE
+    delivery = 0 if after_discount > FREE_DELIVERY_THRESHOLD else DELIVERY_FEE
     return Order(subtotal, discount, delivery)
